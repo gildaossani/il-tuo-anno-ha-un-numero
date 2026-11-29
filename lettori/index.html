@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Pagina dei lettori · Il tuo anno ha un numero</title>
+<meta name="description" content="Gli strumenti per chi legge Il tuo anno ha un numero di Gilda Ossani: calcolo dell'anno e del mese personale, Numeri nelle relazioni e le pagine di lavoro in A4.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../relazioni/icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../relazioni/icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap">
+<style>
+:root{--notte:#070f22;--indaco:#0d1a38;--oro:#d9ae5f;--oro-chiaro:#f1d79c;--avorio:#f4ecdc;--nebbia:#a9b4cc;--vetro:rgba(18,32,66,.6);
+--display:"Cormorant Garamond",Georgia,serif;--testo:"DM Sans",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color-scheme:dark}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background-color:var(--notte);background-image:radial-gradient(120% 70% at 80% 0%,#152852 0%,var(--notte) 60%);background-attachment:fixed;color:var(--avorio);font-family:var(--testo);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.dentro{max-width:760px;margin:0 auto;padding:0 max(18px,env(safe-area-inset-left,0px))}
+h1,h2,h3{font-family:var(--display);font-weight:500;line-height:1.1;margin:0}
+.etichetta{font-size:.74rem;letter-spacing:.22em;text-transform:uppercase;color:var(--oro);font-weight:700}
+header{padding:64px 0 28px}
+header h1{font-size:clamp(2.6rem,8vw,3.8rem);margin:10px 0 14px}
+header p{color:var(--nebbia);max-width:560px}
+.scheda{background:var(--vetro);border:1px solid rgba(217,174,95,.28);border-radius:22px;padding:26px 22px;margin:0 0 22px;backdrop-filter:blur(6px)}
+.scheda h2{font-size:clamp(1.8rem,5vw,2.3rem);margin:6px 0 10px}
+.scheda > p{color:var(--nebbia);margin:0 0 16px}
+.griglia{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.campo{display:grid;gap:6px}
+label{font-size:.76rem;letter-spacing:.08em;text-transform:uppercase;color:var(--oro-chiaro);font-weight:700}
+input,select{width:100%;min-height:50px;border-radius:14px;border:1px solid rgba(169,180,204,.35);background:rgba(7,15,34,.7);color:var(--avorio);font:inherit;padding:0 14px}
+input:focus,select:focus{outline:2px solid var(--oro);outline-offset:1px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 26px;border-radius:999px;font-weight:700;font-size:.95rem;text-decoration:none;border:1px solid var(--oro);cursor:pointer;font-family:var(--testo);background:linear-gradient(135deg,var(--oro-chiaro),var(--oro) 55%,#b78838);color:var(--notte);margin-top:16px}
+.btn:disabled{opacity:.6}
+.risultato{margin-top:20px;display:grid;gap:12px}
+.num{display:grid;grid-template-columns:64px 1fr;gap:14px;align-items:start;padding:16px;border-radius:16px;background:rgba(7,15,34,.55);border:1px solid rgba(217,174,95,.22)}
+.num .cifra{font-family:var(--display);font-size:3.2rem;line-height:1;color:var(--oro-chiaro);text-align:center}
+.num h3{font-size:1.5rem;margin-bottom:4px}
+.num p{color:var(--nebbia);font-size:.95rem}
+.passi{font-size:.85rem;color:var(--nebbia)}
+.errore{color:#ffb4a8;font-size:.9rem;margin-top:10px}
+.consenso{font-size:.82rem;color:var(--nebbia);margin-top:10px}
+footer{padding:26px 0 48px;color:var(--nebbia);font-size:.85rem;display:flex;flex-wrap:wrap;gap:8px 18px}
+@media (max-width:520px){.griglia{grid-template-columns:1fr 1fr}.num{grid-template-columns:52px 1fr}.num .cifra{font-size:2.6rem}}
+</style>
+</head>
+<body>
+<header class="dentro">
+  <div class="etichetta">Il tuo anno ha un numero</div>
+  <h1>Pagina dei lettori</h1>
+  <p>Grazie di avere il libro tra le mani. Qui trovi gli strumenti da tenere accanto alla guida: il calcolo del tuo anno e del tuo mese personale, un’app per leggere gli anni delle persone vicine e le pagine di lavoro da stampare.</p>
+</header>
+
+<main class="dentro">
+  <section class="scheda" aria-labelledby="t-calcolo">
+    <div class="etichetta">Calcolo</div>
+    <h2 id="t-calcolo">Il tuo anno e il tuo mese personale</h2>
+    <p>Bastano il giorno e il mese di nascita: l’anno di nascita non serve. Il metodo è quello del libro, con la riduzione completa a una cifra e l’anno che parte da gennaio.</p>
+    <form id="calc" novalidate>
+      <div class="griglia">
+        <div class="campo"><label for="g">Giorno di nascita</label><input id="g" type="number" inputmode="numeric" min="1" max="31" placeholder="7"></div>
+        <div class="campo"><label for="m">Mese di nascita</label><select id="m"></select></div>
+        <div class="campo"><label for="a">Anno da calcolare</label><input id="a" type="number" inputmode="numeric" min="1900" max="2100"></div>
+        <div class="campo"><label for="mc">Mese da calcolare</label><select id="mc"></select></div>
+      </div>
+      <button class="btn" type="submit">Calcola</button>
+      <p class="errore" id="c-err" hidden></p>
+    </form>
+    <div class="risultato" id="ris" hidden aria-live="polite"></div>
+  </section>
+
+  <section class="scheda" aria-labelledby="t-rel">
+    <div class="etichetta">App</div>
+    <h2 id="t-rel">Numeri nelle relazioni</h2>
+    <p>Inserisci il nome e la data di nascita di fino a cinque persone vicine e guarda in quale anno e in quale mese si trova ciascuna, con qualche spunto per capire come si incontrano i vostri tempi. È il lavoro del capitolo 14, fatto in pochi secondi. I dati restano sul tuo telefono o computer.</p>
+    <a class="btn" href="../relazioni/">Apri l’app</a>
+  </section>
+
+  <section class="scheda" aria-labelledby="t-pag">
+    <div class="etichetta">Da stampare</div>
+    <h2 id="t-pag">Le pagine di lavoro in A4</h2>
+    <p>Tutte le schede della terza parte, con lo spazio per scrivere: il calcolo, la mappa del ciclo, i mesi, i quattro trimestri, gli esercizi dei nove anni, le persone vicine e il bilancio di fine anno. Puoi stamparle tutte le volte che ti servono.</p>
+    <form id="modulo" novalidate>
+      <div class="campo"><label for="m-email">La tua email</label><input id="m-email" name="email" type="email" autocomplete="email" required></div>
+      <p class="consenso">Uso la tua email solo per mandarti ogni tanto qualcosa sulla numerologia. Puoi cancellarti quando vuoi. <a href="https://gildaossani.github.io/gilda-landing/privacy.html" target="_blank" rel="noopener">Privacy</a></p>
+      <button class="btn" type="submit" id="invia">Scarica le pagine di lavoro</button>
+      <p class="errore" id="m-errore" hidden></p>
+    </form>
+    <div id="grazie" hidden>
+      <p>Grazie! Ecco le tue pagine di lavoro.</p>
+      <a class="btn" href="pagine-di-lavoro-A4.pdf" target="_blank" rel="noopener">Apri il PDF</a>
+    </div>
+  </section>
+</main>
+
+<footer class="dentro">
+  <span>© 2026 Gilda Ossani · Il tuo anno ha un numero</span>
+  <a href="https://www.instagram.com/gilda.a.margine/" target="_blank" rel="noopener">@gilda.a.margine</a>
+  <a href="https://gildaossani.github.io/gilda-landing/privacy.html" target="_blank" rel="noopener">Privacy</a>
+</footer>
+
+<script>
+const ENDPOINT="https://4a37c9fa.sibforms.com/serve/MUIFACsqDUP76pRHwS1i9ZhyjdhneJ6oOwWg-ythTAtJcHRkh8Rhx75JnlQpQwfTdH7OGvbbarQ4QaNgg2jCn6yDmaX6IycJMXIMxWMcc_TbGpB2Ay8FTXxpHTACghgZrv2p0i2w747mdOk_NKlGXkxWu7em2lox120B6nPVrOnV4Q-nhXqAYrTjL1VA7zIVDsJuAAVe2zOccib0Dw==";
+const MESI=["gennaio","febbraio","marzo","aprile","maggio","giugno","luglio","agosto","settembre","ottobre","novembre","dicembre"];
+const ANNI=[
+ ["l’inizio","È l’anno della semina e dell’iniziativa: si apre un ciclo nuovo e serve il coraggio di partire anche senza tutte le risposte."],
+ ["la pazienza","È l’anno dell’ascolto e delle relazioni. Ciò che è stato seminato ha bisogno di tempo per radicarsi e le forzature rendono poco."],
+ ["l’espressione","È l’anno della parola e della creatività. Ciò che è cresciuto in silenzio cerca una forma e qualcuno che la ascolti."],
+ ["le fondamenta","È l’anno del metodo e del lavoro paziente. Si costruisce ciò che dovrà durare, senza soffocarlo con troppe regole."],
+ ["il movimento","È l’anno del cambiamento e della libertà. Le abitudini si smuovono e conviene scegliere il proprio cambiamento prima che sia lui a sceglierti."],
+ ["la cura","È l’anno della responsabilità e degli affetti. Si guarda a ciò che ci è caro, ricordando di includere nella cura anche sé stessi."],
+ ["la ricerca","È l’anno del ritiro e dello studio. Fuori sembra succedere poco, mentre dentro si lavora molto."],
+ ["la realizzazione","È l’anno del raccolto. Ciò che è stato costruito diventa visibile e chiede di essere riconosciuto, con misura."],
+ ["la chiusura","È l’anno del bilancio e del congedo. Si completa e si lascia andare ciò che ha esaurito il suo compito, per ricominciare davvero."]];
+const MESEP=[
+ "Favorisce gli inizi e le decisioni prese da sé. Il punto delicato è la fretta: nel mese 1 basta il primo passo.",
+ "Rallenta il passo e porta l’attenzione sulle persone. Il punto delicato è la suscettibilità: prima di reagire, chiedi.",
+ "Porta voglia di uscire e di raccontare. Il punto delicato è la dispersione, perché l’agenda si riempie in fretta.",
+ "Chiede ordine e concretezza. Il punto delicato è la rigidità: un programma troppo fitto si rompe alla prima settimana storta.",
+ "Porta movimento e imprevisti. Il punto delicato è l’impulsività: le decisioni prese di slancio meritano una notte di riflessione.",
+ "Riporta l’attenzione sulla casa e sugli affetti. Il punto delicato è il sovraccarico di chi dice sì a tutto.",
+ "Rallenta e chiede silenzio. Il punto delicato è l’isolamento: un po’ di ritiro aiuta, chiudersi del tutto pesa.",
+ "Porta energia per agire e per chiedere. Il punto delicato è il controllo di chi vuole decidere tutto da solo.",
+ "Chiede di completare e di lasciare andare. Il punto delicato è aprire troppe cose nuove: annota le idee e lasciale maturare."];
+const $=id=>document.getElementById(id);
+const riduci=n=>{const p=[n];while(n>9){n=String(n).split("").reduce((a,b)=>a+ +b,0);p.push(n)}return {n,p}};
+const ora=new Date();
+MESI.forEach((x,i)=>{$("m").add(new Option(x,i+1));$("mc").add(new Option(x,i+1))});
+$("a").value=ora.getFullYear(); $("mc").value=ora.getMonth()+1;
+$("calc").addEventListener("submit",ev=>{
+  ev.preventDefault();
+  const g=+$("g").value,m=+$("m").value,a=+$("a").value,mc=+$("mc").value,err=$("c-err");
+  const giorni=[31,29,31,30,31,30,31,31,30,31,30,31][m-1];
+  if(!g||g<1||g>giorni){err.textContent="Controlla il giorno di nascita.";err.hidden=false;return}
+  if(!a||a<1900||a>2100){err.textContent="Controlla l’anno da calcolare.";err.hidden=false;return}
+  err.hidden=true;
+  const gr=riduci(g).n, mr=riduci(m).n, base=riduci(gr+mr).n, ar=riduci(a).n, anno=riduci(base+ar).n, mese=riduci(anno+riduci(mc).n).n;
+  const A=ANNI[anno-1];
+  $("ris").innerHTML=`<div class="num"><div class="cifra">${anno}</div><div><h3>Nel ${a} sei in un anno ${anno}, ${A[0]}</h3><p>${A[1]}</p><p class="passi">Base personale ${base} (giorno ${gr} + mese ${mr}) più ${a} ridotto a ${ar}. Nel libro trovi tutto nel capitolo ${anno+3}.</p></div></div>
+  <div class="num"><div class="cifra">${mese}</div><div><h3>${MESI[mc-1][0].toUpperCase()+MESI[mc-1].slice(1)} è il tuo mese ${mese}</h3><p>${MESEP[mese-1]}</p><p class="passi">Anno personale ${anno} più ${MESI[mc-1]} ridotto a ${riduci(mc).n}. Il mese suggerisce il modo, il compito resta quello dell’anno: vedi il capitolo 13.</p></div></div>`;
+  $("ris").hidden=false;
+});
+$("modulo").addEventListener("submit",async ev=>{
+  ev.preventDefault();
+  const email=$("m-email").value.trim(),err=$("m-errore");
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){err.textContent="Controlla l’email: sembra incompleta.";err.hidden=false;return}
+  err.hidden=true;$("invia").disabled=true;$("invia").textContent="Un attimo…";
+  try{const fd=new FormData();fd.append("EMAIL",email);fd.append("locale","it");fd.append("email_address_check","");
+    await fetch(ENDPOINT,{method:"POST",mode:"no-cors",body:fd});
+    $("modulo").hidden=true;$("grazie").hidden=false;
+  }catch(e){err.textContent="Non sono riuscita a registrare l’email. Riprova tra un momento.";err.hidden=false;$("invia").disabled=false;$("invia").textContent="Scarica le pagine di lavoro"}
+});
+</script>
+</body>
+</html>
