@@ -194,7 +194,7 @@ form{display:grid;gap:12px}
     <nav aria-label="Sezioni">
       <a href="#calcola">Calcola il tuo 2027</a>
       <a href="#libro">Il libro</a>
-      <a class="btn btn-oro" href="#estratto">Estratto gratuito</a>
+      <a class="btn btn-oro" href="https://www.amazon.it/dp/B0HT95ZJNN" target="_blank" rel="noopener">Compralo su Amazon</a>
     </nav>
   </div>
 </header>
@@ -211,10 +211,10 @@ form{display:grid;gap:12px}
       <p class="sottotitolo">Capire in che fase sei e usare ogni anno a tuo favore</p>
       <p class="intro">Una guida all'anno personale e al ciclo dei nove anni. Il calcolo passo per passo, che cosa ti chiede ogni anno e le pagine di lavoro per viverlo mese dopo mese.</p>
       <div class="azioni">
-        <a class="btn btn-oro" href="#estratto">Ricevi l'estratto gratuito</a>
-        <a class="btn btn-filo" href="#calcola">Calcola il tuo 2027</a>
+        <a class="btn btn-oro" href="https://www.amazon.it/dp/B0HT95ZJNN" target="_blank" rel="noopener">Compralo su Amazon</a>
+        <a class="btn btn-filo" href="#estratto">Leggi l'estratto gratuito</a>
       </div>
-      <span class="in-arrivo" id="uscita">Il libro è in arrivo</span>
+      <span class="in-arrivo" id="uscita"><span>Su Amazon in <a href="https://www.amazon.it/dp/B0HT95ZJNN" target="_blank" rel="noopener" style="color:var(--oro-chiaro)">cartaceo</a> e in <a href="https://www.amazon.it/dp/B0HPG8R4G4" target="_blank" rel="noopener" style="color:var(--oro-chiaro)">ebook</a></span></span>
     </div>
     <div class="scena" aria-hidden="true">
       <div class="libro" id="libro3d">
@@ -286,7 +286,7 @@ form{display:grid;gap:12px}
       <span class="etichetta">Dentro il libro</span>
       <h2 id="t-libro">Una numerologia sobria, pensata per essere usata</h2>
       <p>Niente previsioni e niente verdetti: una mappa per capire la fase che stai vivendo, con gli strumenti per lavorarci mese dopo mese. In fondo, un'appendice dedicata al 2027.</p>
-      <a class="btn btn-filo" href="#estratto" style="justify-self:start">Leggi le prime pagine</a>
+      <div class="azioni"><a class="btn btn-oro" href="https://www.amazon.it/dp/B0HT95ZJNN" target="_blank" rel="noopener">Compralo su Amazon</a><a class="btn btn-filo" href="#estratto">Leggi le prime pagine</a></div>
     </div>
     <div class="indice">
       <div class="parte"><h3>Parte prima · Le basi</h3><ol>
@@ -310,7 +310,7 @@ form{display:grid;gap:12px}
     <div class="pannello">
       <span class="etichetta">Estratto gratuito</span>
       <h2 id="t-estratto">Inizia a leggere adesso</h2>
-      <p>Lasciami la tua email: apri subito l'estratto in PDF e ti avviso io quando il libro esce.</p>
+      <p>Lasciami la tua email e apri subito l'estratto in PDF. Prova le prime pagine prima di prendere il libro.</p>
       <ul>
         <li>Il calcolo dell'anno personale, passo per passo</li>
         <li>La tabella del 2027</li>
@@ -318,14 +318,14 @@ form{display:grid;gap:12px}
       </ul>
       <form id="modulo" novalidate>
         <div class="campo"><label for="m-email">La tua email</label><input id="m-email" name="email" type="email" autocomplete="email" required></div>
-        <p class="consenso">Uso la tua email solo per mandarti l'estratto, avvisarti quando esce il libro e scriverti ogni tanto di numerologia. Puoi cancellarti quando vuoi. <a href="https://gildaossani.github.io/gilda-landing/privacy.html" target="_blank" rel="noopener">Privacy</a></p>
+        <p class="consenso">Uso la tua email solo per mandarti l'estratto e scriverti ogni tanto di numerologia. Puoi cancellarti quando vuoi. <a href="https://gildaossani.github.io/gilda-landing/privacy.html" target="_blank" rel="noopener">Privacy</a></p>
         <button class="btn btn-oro" type="submit" id="invia">Mandami l'estratto</button>
         <p class="errore" id="m-errore" hidden></p>
       </form>
       <div class="grazie" id="grazie" hidden>
         <h3>Ecco il tuo estratto</h3>
-        <p>Grazie! Ti scrivo quando il libro esce.</p>
-        <a class="btn btn-oro" id="scarica" href="#" target="_blank" rel="noopener" style="justify-self:start">Apri l'estratto (PDF)</a>
+        <p>Grazie! Se dopo l'estratto vuoi continuare, il libro intero è su Amazon.</p>
+        <div class="azioni"><a class="btn btn-oro" id="scarica" href="#" target="_blank" rel="noopener">Apri l'estratto (PDF)</a><a class="btn btn-filo" href="https://www.amazon.it/dp/B0HT95ZJNN" target="_blank" rel="noopener">Il libro su Amazon</a></div>
       </div>
     </div>
   </div>
@@ -335,7 +335,7 @@ form{display:grid;gap:12px}
   <div class="dentro">
     <h2 id="t-domande">Domande</h2>
     <div>
-      <details><summary>Quando esce il libro?</summary><p id="faq-uscita">Presto, in cartaceo e in ebook su Amazon. Lascia la tua email nel modulo qui sopra e ti avviso il giorno dell'uscita.</p></details>
+      <details open><summary>Dove trovo il libro?</summary><p id="faq-uscita">È su Amazon in <a href="https://www.amazon.it/dp/B0HT95ZJNN" target="_blank" rel="noopener">cartaceo</a> e in <a href="https://www.amazon.it/dp/B0HPG8R4G4" target="_blank" rel="noopener">ebook</a>. Se vuoi provarlo prima, lascia la tua email nel modulo qui sopra e leggi l'estratto gratuito.</p></details>
       <details><summary>Serve sapere già qualcosa di numerologia?</summary><p>No. Se sai fare le addizioni hai tutto quello che serve: il calcolo è spiegato passo per passo, con esempi.</p></details>
       <details><summary>L'anno parte da gennaio o dal compleanno?</summary><p>Nel libro gli esempi usano l'anno da gennaio. La scuola che lo fa partire dal compleanno è spiegata come alternativa: scegli un metodo e usalo con coerenza.</p></details>
       <details><summary>E i numeri maestri, come l'11?</summary><p>In questa guida ogni somma si porta fino a una cifra da 1 a 9, quindi l'11 diventa 2. Gli altri metodi sono citati, così sai perché altrove trovi numeri diversi.</p></details>
